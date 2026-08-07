@@ -16,5 +16,9 @@ env/
 venv/
 ENV/
 
+# Data
+german_credit_data/
+
+
 # Streamlit
 .streamlit/
