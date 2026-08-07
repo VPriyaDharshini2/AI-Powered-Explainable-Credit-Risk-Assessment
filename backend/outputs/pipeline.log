@@ -1,0 +1,1024 @@
+2026-07-13 00:18:46 | INFO     | main | ╔══════════════════════════════════════════════════════╗
+2026-07-13 00:18:46 | INFO     | main | ║   Explainable Credit Risk Prediction Pipeline        ║
+2026-07-13 00:18:46 | INFO     | main | ║   German Credit Dataset — Backend ML System          ║
+2026-07-13 00:18:46 | INFO     | main | ╚══════════════════════════════════════════════════════╝
+2026-07-13 00:18:46 | INFO     | main | 
+[STEP 1/10] Loading dataset …
+2026-07-13 00:18:46 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 00:18:47 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 00:18:47 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 00:18:47 | INFO     | main | 
+[STEP 2/10] Cleaning data …
+2026-07-13 00:18:47 | INFO     | preprocessing.preprocessor | Missing values detected:
+Saving accounts     183
+Checking account    394
+2026-07-13 00:18:47 | INFO     | preprocessing.preprocessor | Removed 0 duplicate row(s). Remaining rows: 1000
+2026-07-13 00:18:47 | INFO     | main | 
+[STEP 3/10] Separating target and encoding Sex …
+2026-07-13 00:18:47 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:18:47 | INFO     | main | Class distribution — Low Risk (0): 700 | High Risk (1): 300
+2026-07-13 00:18:47 | INFO     | main | 
+[STEP 4/10] Applying feature engineering …
+2026-07-13 00:18:47 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations …
+2026-07-13 00:18:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:18:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:18:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:18:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:18:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:18:47 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:18:47 | INFO     | main | Feature matrix shape after engineering: (1000, 14)
+2026-07-13 00:18:47 | INFO     | main | 
+[STEP 5/10] Building and fitting preprocessing pipeline …
+2026-07-13 00:18:47 | INFO     | main | Preprocessing complete — X shape: (1000, 21) | features: 21
+2026-07-13 00:18:47 | INFO     | main | Feature names: ['Age', 'Job', 'Credit amount', 'Duration', 'loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score', 'Saving accounts', 'Checking account', 'Housing_own', 'Housing_rent', 'Purpose_car', 'Purpose_domestic appliances', 'Purpose_education', 'Purpose_furniture/equipment', 'Purpose_radio/TV', 'Purpose_repairs', 'Purpose_vacation/others', 'Sex']
+2026-07-13 00:18:47 | INFO     | main | 
+[STEP 6/10] Training models …
+2026-07-13 00:18:47 | INFO     | training.trainer | Train/test split — train: 800, test: 200 (stratified)
+2026-07-13 00:18:47 | INFO     | training.trainer | Training class distribution — 0: 560, 1: 240
+2026-07-13 00:18:47 | INFO     | training.trainer | Applying SMOTE to training data …
+2026-07-13 00:18:48 | INFO     | training.trainer | SMOTE complete — resampled class distribution: {0: 560, 1: 560}  (total: 1120)
+2026-07-13 00:18:48 | INFO     | training.trainer | ============================================================
+2026-07-13 00:18:48 | INFO     | training.trainer | Training 3 candidate models …
+2026-07-13 00:18:48 | INFO     | training.trainer | Training: Logistic Regression
+2026-07-13 00:18:51 | INFO     | training.trainer |   Logistic Regression    | Test AUC: 0.7271 | CV AUC: 0.7733 ± 0.0266
+2026-07-13 00:18:51 | INFO     | training.trainer | Training: Random Forest
+2026-07-13 00:18:53 | INFO     | training.trainer |   Random Forest          | Test AUC: 0.7331 | CV AUC: 0.8810 ± 0.0093
+2026-07-13 00:18:53 | INFO     | training.trainer | Training: XGBoost
+2026-07-13 00:18:55 | INFO     | training.trainer |   XGBoost                | Test AUC: 0.7393 | CV AUC: 0.8842 ± 0.0100
+2026-07-13 00:18:55 | INFO     | training.trainer | ============================================================
+2026-07-13 00:18:55 | INFO     | training.trainer | Best model selected: 'XGBoost' with Test AUC = 0.7393
+2026-07-13 00:18:55 | INFO     | training.trainer | Starting XGBoost hyperparameter tuning (RandomizedSearchCV) …
+2026-07-13 00:18:55 | INFO     | training.trainer | Search space: 50 iterations, 5-fold CV
+2026-07-13 00:19:01 | INFO     | training.trainer | Tuning complete — best CV AUC: 0.8915
+2026-07-13 00:19:01 | INFO     | training.trainer | Best parameters: {'subsample': 0.8, 'scale_pos_weight': 3, 'reg_lambda': 5.0, 'reg_alpha': 0, 'n_estimators': 300, 'min_child_weight': 1, 'max_depth': 6, 'learning_rate': 0.15, 'gamma': 0.1, 'colsample_bytree': 0.8}
+2026-07-13 00:19:01 | INFO     | training.trainer | Tuned XGBoost Test AUC: 0.7368
+2026-07-13 00:19:01 | INFO     | training.trainer | Final model: XGBoost [AUC: 0.7393 retained over tuned XGBoost AUC: 0.7368]
+2026-07-13 00:19:01 | INFO     | main | 
+Model comparison summary:
+2026-07-13 00:19:01 | INFO     | main |   Logistic Regression    | Test AUC: 0.7271 | CV AUC: 0.7733 ± 0.0266
+2026-07-13 00:19:01 | INFO     | main |   Random Forest          | Test AUC: 0.7331 | CV AUC: 0.8810 ± 0.0093
+2026-07-13 00:19:01 | INFO     | main |   XGBoost                | Test AUC: 0.7393 | CV AUC: 0.8842 ± 0.0100
+2026-07-13 00:19:01 | INFO     | main | 
+Tuned XGBoost → CV AUC: 0.8915 | Test AUC: 0.7368
+2026-07-13 00:19:01 | INFO     | main | Final model selected: XGBoost
+2026-07-13 00:19:01 | INFO     | main | 
+[STEP 7/10] Evaluating final model …
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Running evaluation for: XGBoost
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Evaluation Results — XGBoost
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator |   ACCURACY        : 0.725
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator |   PRECISION       : 0.7165
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator |   RECALL          : 0.725
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator |   F1_SCORE        : 0.7198
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator |   ROC_AUC         : 0.7393
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Confusion matrix saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | ROC curve saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Classification report saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\classification_report.txt
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | 
+Classification Report — XGBoost
+=======================================================
+               precision    recall  f1-score   support
+
+ Low Risk (0)       0.79      0.83      0.81       140
+High Risk (1)       0.55      0.48      0.51        60
+
+     accuracy                           0.72       200
+    macro avg       0.67      0.66      0.66       200
+ weighted avg       0.72      0.72      0.72       200
+
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Metrics JSON saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\metrics.json
+2026-07-13 00:19:01 | INFO     | evaluation.evaluator | Evaluation complete — all artefacts saved to outputs/
+2026-07-13 00:19:01 | INFO     | main | 
+[STEP 8/10] Running SHAP explainability analysis …
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | Starting SHAP analysis …
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | Building SHAP TreeExplainer …
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | SHAP explainer built successfully.
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | Computing SHAP values for 200 test samples …
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | SHAP values computed — shape: (200, 21)
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer | Top 15 features by mean |SHAP|:
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   savings_checking_score              : 1.21618
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Duration                            : 0.89507
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   loan_duration_ratio                 : 0.69921
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Credit amount                       : 0.56856
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Checking account                    : 0.50149
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Saving accounts                     : 0.48619
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Age                                 : 0.46762
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Purpose_radio/TV                    : 0.23884
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Sex                                 : 0.20830
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   housing_risk_score                  : 0.20134
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Purpose_car                         : 0.19294
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Job                                 : 0.16525
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Purpose_education                   : 0.11004
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   age_group                           : 0.09691
+2026-07-13 00:19:01 | INFO     | explainability.shap_explainer |   Purpose_furniture/equipment         : 0.09591
+2026-07-13 00:19:02 | INFO     | explainability.shap_explainer | SHAP summary plot saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 00:19:02 | INFO     | explainability.shap_explainer | SHAP bar plot saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 00:19:03 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved → D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 00:19:03 | INFO     | explainability.shap_explainer | SHAP analysis complete — all plots saved.
+2026-07-13 00:19:03 | INFO     | main | 
+[STEP 9/10] Saving all artifacts …
+2026-07-13 00:19:03 | INFO     | main | Saving artifacts to saved_models/ …
+2026-07-13 00:19:03 | INFO     | main |   ✓ best_model.joblib
+2026-07-13 00:19:03 | INFO     | main |   ✓ preprocessor_pipeline.joblib
+2026-07-13 00:19:03 | INFO     | main |   ✓ encoder.joblib
+2026-07-13 00:19:03 | INFO     | main |   ✓ scaler.joblib
+2026-07-13 00:19:03 | INFO     | main |   ✓ feature_names.joblib
+2026-07-13 00:19:03 | INFO     | main |   ✓ shap_explainer.joblib
+2026-07-13 00:19:03 | INFO     | main | All 6 artifacts saved successfully.
+2026-07-13 00:19:03 | INFO     | main | 
+[STEP 10/10] Pipeline complete.
+2026-07-13 00:19:03 | INFO     | main | ============================================================
+2026-07-13 00:19:03 | INFO     | main |   Final Model         : XGBoost
+2026-07-13 00:19:03 | INFO     | main |   Accuracy            : 0.7250
+2026-07-13 00:19:03 | INFO     | main |   Precision           : 0.7165
+2026-07-13 00:19:03 | INFO     | main |   Recall              : 0.7250
+2026-07-13 00:19:03 | INFO     | main |   F1 Score            : 0.7198
+2026-07-13 00:19:03 | INFO     | main |   ROC-AUC             : 0.7393
+2026-07-13 00:19:03 | INFO     | main |   Elapsed Time        : 16.9 seconds
+2026-07-13 00:19:03 | INFO     | main | ============================================================
+2026-07-13 00:19:03 | INFO     | main | 
+Outputs written to:
+2026-07-13 00:19:03 | INFO     | main |   outputs/confusion_matrix.png
+2026-07-13 00:19:03 | INFO     | main |   outputs/roc_curve.png
+2026-07-13 00:19:03 | INFO     | main |   outputs/classification_report.txt
+2026-07-13 00:19:03 | INFO     | main |   outputs/metrics.json
+2026-07-13 00:19:03 | INFO     | main |   outputs/shap_summary.png
+2026-07-13 00:19:03 | INFO     | main |   outputs/shap_bar.png
+2026-07-13 00:19:03 | INFO     | main |   outputs/shap_waterfall.png
+2026-07-13 00:19:03 | INFO     | main |   outputs/pipeline.log
+2026-07-13 00:19:03 | INFO     | main | 
+Saved models written to:
+2026-07-13 00:19:03 | INFO     | main |   saved_models/best_model.joblib
+2026-07-13 00:19:03 | INFO     | main |   saved_models/preprocessor_pipeline.joblib
+2026-07-13 00:19:03 | INFO     | main |   saved_models/encoder.joblib
+2026-07-13 00:19:03 | INFO     | main |   saved_models/scaler.joblib
+2026-07-13 00:19:03 | INFO     | main |   saved_models/feature_names.joblib
+2026-07-13 00:19:03 | INFO     | main |   saved_models/shap_explainer.joblib
+2026-07-13 00:20:27 | INFO     | main | +======================================================+
+2026-07-13 00:20:27 | INFO     | main | |   Explainable Credit Risk Prediction Pipeline        |
+2026-07-13 00:20:27 | INFO     | main | |   German Credit Dataset — Backend ML System          |
+2026-07-13 00:20:27 | INFO     | main | +======================================================+
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 1/10] Loading dataset ...
+2026-07-13 00:20:27 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 00:20:27 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 00:20:27 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 2/10] Cleaning data ...
+2026-07-13 00:20:27 | INFO     | preprocessing.preprocessor | Missing values detected:
+Saving accounts     183
+Checking account    394
+2026-07-13 00:20:27 | INFO     | preprocessing.preprocessor | Removed 0 duplicate row(s). Remaining rows: 1000
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 3/10] Separating target and encoding Sex ...
+2026-07-13 00:20:27 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:20:27 | INFO     | main | Class distribution — Low Risk (0): 700 | High Risk (1): 300
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 4/10] Applying feature engineering ...
+2026-07-13 00:20:27 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:20:27 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:20:27 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:20:27 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:20:27 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:20:27 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:20:27 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:20:27 | INFO     | main | Feature matrix shape after engineering: (1000, 14)
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 5/10] Building and fitting preprocessing pipeline ...
+2026-07-13 00:20:27 | INFO     | main | Preprocessing complete — X shape: (1000, 21) | features: 21
+2026-07-13 00:20:27 | INFO     | main | Feature names: ['Age', 'Job', 'Credit amount', 'Duration', 'loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score', 'Saving accounts', 'Checking account', 'Housing_own', 'Housing_rent', 'Purpose_car', 'Purpose_domestic appliances', 'Purpose_education', 'Purpose_furniture/equipment', 'Purpose_radio/TV', 'Purpose_repairs', 'Purpose_vacation/others', 'Sex']
+2026-07-13 00:20:27 | INFO     | main | 
+[STEP 6/10] Training models ...
+2026-07-13 00:20:27 | INFO     | training.trainer | Train/test split — train: 800, test: 200 (stratified)
+2026-07-13 00:20:27 | INFO     | training.trainer | Training class distribution — 0: 560, 1: 240
+2026-07-13 00:20:27 | INFO     | training.trainer | Applying SMOTE to training data ...
+2026-07-13 00:20:28 | INFO     | training.trainer | SMOTE complete — resampled class distribution: {0: 560, 1: 560}  (total: 1120)
+2026-07-13 00:20:28 | INFO     | training.trainer | ============================================================
+2026-07-13 00:20:28 | INFO     | training.trainer | Training 3 candidate models ...
+2026-07-13 00:20:28 | INFO     | training.trainer | Training: Logistic Regression
+2026-07-13 00:20:31 | INFO     | training.trainer |   Logistic Regression    | Test AUC: 0.7271 | CV AUC: 0.7733 ± 0.0266
+2026-07-13 00:20:31 | INFO     | training.trainer | Training: Random Forest
+2026-07-13 00:20:33 | INFO     | training.trainer |   Random Forest          | Test AUC: 0.7331 | CV AUC: 0.8810 ± 0.0093
+2026-07-13 00:20:33 | INFO     | training.trainer | Training: XGBoost
+2026-07-13 00:20:35 | INFO     | training.trainer |   XGBoost                | Test AUC: 0.7393 | CV AUC: 0.8842 ± 0.0100
+2026-07-13 00:20:35 | INFO     | training.trainer | ============================================================
+2026-07-13 00:20:35 | INFO     | training.trainer | Best model selected: 'XGBoost' with Test AUC = 0.7393
+2026-07-13 00:20:35 | INFO     | training.trainer | Starting XGBoost hyperparameter tuning (RandomizedSearchCV) ...
+2026-07-13 00:20:35 | INFO     | training.trainer | Search space: 50 iterations, 5-fold CV
+2026-07-13 00:20:40 | INFO     | training.trainer | Tuning complete — best CV AUC: 0.8915
+2026-07-13 00:20:40 | INFO     | training.trainer | Best parameters: {'subsample': 0.8, 'scale_pos_weight': 3, 'reg_lambda': 5.0, 'reg_alpha': 0, 'n_estimators': 300, 'min_child_weight': 1, 'max_depth': 6, 'learning_rate': 0.15, 'gamma': 0.1, 'colsample_bytree': 0.8}
+2026-07-13 00:20:40 | INFO     | training.trainer | Tuned XGBoost Test AUC: 0.7368
+2026-07-13 00:20:40 | INFO     | training.trainer | Final model: XGBoost [AUC: 0.7393 retained over tuned XGBoost AUC: 0.7368]
+2026-07-13 00:20:40 | INFO     | main | 
+Model comparison summary:
+2026-07-13 00:20:40 | INFO     | main |   Logistic Regression    | Test AUC: 0.7271 | CV AUC: 0.7733 ± 0.0266
+2026-07-13 00:20:40 | INFO     | main |   Random Forest          | Test AUC: 0.7331 | CV AUC: 0.8810 ± 0.0093
+2026-07-13 00:20:40 | INFO     | main |   XGBoost                | Test AUC: 0.7393 | CV AUC: 0.8842 ± 0.0100
+2026-07-13 00:20:40 | INFO     | main | 
+Tuned XGBoost -> CV AUC: 0.8915 | Test AUC: 0.7368
+2026-07-13 00:20:40 | INFO     | main | Final model selected: XGBoost
+2026-07-13 00:20:40 | INFO     | main | 
+[STEP 7/10] Evaluating final model ...
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Running evaluation for: XGBoost
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Evaluation Results — XGBoost
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator |   ACCURACY        : 0.725
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator |   PRECISION       : 0.7165
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator |   RECALL          : 0.725
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator |   F1_SCORE        : 0.7198
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator |   ROC_AUC         : 0.7393
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Classification report saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\classification_report.txt
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | 
+Classification Report — XGBoost
+=======================================================
+               precision    recall  f1-score   support
+
+ Low Risk (0)       0.79      0.83      0.81       140
+High Risk (1)       0.55      0.48      0.51        60
+
+     accuracy                           0.72       200
+    macro avg       0.67      0.66      0.66       200
+ weighted avg       0.72      0.72      0.72       200
+
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Metrics JSON saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\metrics.json
+2026-07-13 00:20:40 | INFO     | evaluation.evaluator | Evaluation complete — all artefacts saved to outputs/
+2026-07-13 00:20:40 | INFO     | main | 
+[STEP 8/10] Running SHAP explainability analysis ...
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | Starting SHAP analysis ...
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | Building SHAP TreeExplainer ...
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | SHAP explainer built successfully.
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | Computing SHAP values for 200 test samples ...
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | SHAP values computed — shape: (200, 21)
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer | Top 15 features by mean |SHAP|:
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   savings_checking_score              : 1.21618
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Duration                            : 0.89507
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   loan_duration_ratio                 : 0.69921
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Credit amount                       : 0.56856
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Checking account                    : 0.50149
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Saving accounts                     : 0.48619
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Age                                 : 0.46762
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Purpose_radio/TV                    : 0.23884
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Sex                                 : 0.20830
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   housing_risk_score                  : 0.20134
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Purpose_car                         : 0.19294
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Job                                 : 0.16525
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Purpose_education                   : 0.11004
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   age_group                           : 0.09691
+2026-07-13 00:20:40 | INFO     | explainability.shap_explainer |   Purpose_furniture/equipment         : 0.09591
+2026-07-13 00:20:41 | INFO     | explainability.shap_explainer | SHAP summary plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 00:20:41 | INFO     | explainability.shap_explainer | SHAP bar plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 00:20:42 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 00:20:42 | INFO     | explainability.shap_explainer | SHAP analysis complete — all plots saved.
+2026-07-13 00:20:42 | INFO     | main | 
+[STEP 9/10] Saving all artifacts ...
+2026-07-13 00:20:42 | INFO     | main | Saving artifacts to saved_models/ ...
+2026-07-13 00:20:42 | INFO     | main |   [OK] best_model.joblib
+2026-07-13 00:20:42 | INFO     | main |   [OK] preprocessor_pipeline.joblib
+2026-07-13 00:20:42 | INFO     | main |   [OK] encoder.joblib
+2026-07-13 00:20:42 | INFO     | main |   [OK] scaler.joblib
+2026-07-13 00:20:42 | INFO     | main |   [OK] feature_names.joblib
+2026-07-13 00:20:42 | INFO     | main |   [OK] shap_explainer.joblib
+2026-07-13 00:20:42 | INFO     | main | All 6 artifacts saved successfully.
+2026-07-13 00:20:42 | INFO     | main | 
+[STEP 10/10] Pipeline complete.
+2026-07-13 00:20:42 | INFO     | main | ============================================================
+2026-07-13 00:20:42 | INFO     | main |   Final Model         : XGBoost
+2026-07-13 00:20:42 | INFO     | main |   Accuracy            : 0.7250
+2026-07-13 00:20:42 | INFO     | main |   Precision           : 0.7165
+2026-07-13 00:20:42 | INFO     | main |   Recall              : 0.7250
+2026-07-13 00:20:42 | INFO     | main |   F1 Score            : 0.7198
+2026-07-13 00:20:42 | INFO     | main |   ROC-AUC             : 0.7393
+2026-07-13 00:20:42 | INFO     | main |   Elapsed Time        : 15.7 seconds
+2026-07-13 00:20:42 | INFO     | main | ============================================================
+2026-07-13 00:20:42 | INFO     | main | 
+Outputs written to:
+2026-07-13 00:20:42 | INFO     | main |   outputs/confusion_matrix.png
+2026-07-13 00:20:42 | INFO     | main |   outputs/roc_curve.png
+2026-07-13 00:20:42 | INFO     | main |   outputs/classification_report.txt
+2026-07-13 00:20:42 | INFO     | main |   outputs/metrics.json
+2026-07-13 00:20:42 | INFO     | main |   outputs/shap_summary.png
+2026-07-13 00:20:42 | INFO     | main |   outputs/shap_bar.png
+2026-07-13 00:20:42 | INFO     | main |   outputs/shap_waterfall.png
+2026-07-13 00:20:42 | INFO     | main |   outputs/pipeline.log
+2026-07-13 00:20:42 | INFO     | main | 
+2026-07-13 00:20:42 | INFO     | main | Saved models written to:
+2026-07-13 00:20:42 | INFO     | main |   saved_models/best_model.joblib
+2026-07-13 00:20:42 | INFO     | main |   saved_models/preprocessor_pipeline.joblib
+2026-07-13 00:20:42 | INFO     | main |   saved_models/encoder.joblib
+2026-07-13 00:20:42 | INFO     | main |   saved_models/scaler.joblib
+2026-07-13 00:20:42 | INFO     | main |   saved_models/feature_names.joblib
+2026-07-13 00:20:42 | INFO     | main |   saved_models/shap_explainer.joblib
+2026-07-13 00:27:46 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:27:46 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:27:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:27:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:27:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:27:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:27:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:27:46 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:35:03 | INFO     | main | +======================================================+
+2026-07-13 00:35:03 | INFO     | main | |   Explainable Credit Risk Prediction Pipeline        |
+2026-07-13 00:35:03 | INFO     | main | |   German Credit Dataset — Backend ML System          |
+2026-07-13 00:35:03 | INFO     | main | +======================================================+
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 1/10] Loading dataset ...
+2026-07-13 00:35:03 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 00:35:03 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 00:35:03 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 2/10] Cleaning data ...
+2026-07-13 00:35:03 | INFO     | preprocessing.preprocessor | Missing values detected:
+Saving accounts     183
+Checking account    394
+2026-07-13 00:35:03 | INFO     | preprocessing.preprocessor | Removed 0 duplicate row(s). Remaining rows: 1000
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 3/10] Separating target and encoding Sex ...
+2026-07-13 00:35:03 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:35:03 | INFO     | main | Class distribution — Low Risk (0): 700 | High Risk (1): 300
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 4/10] Applying feature engineering ...
+2026-07-13 00:35:03 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:35:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:35:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:35:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:35:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:35:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:35:03 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:35:03 | INFO     | main | Feature matrix shape after engineering: (1000, 14)
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 5/10] Building and fitting preprocessing pipeline ...
+2026-07-13 00:35:03 | INFO     | main | Pre-split — train: 800 rows | test: 200 rows (stratified, seed=42)
+2026-07-13 00:35:03 | INFO     | main | Preprocessing complete — X_train: (800, 21) | X_test: (200, 21) | features: 21
+2026-07-13 00:35:03 | INFO     | main | Feature names: ['Age', 'Job', 'Credit amount', 'Duration', 'loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score', 'Saving accounts', 'Checking account', 'Housing_own', 'Housing_rent', 'Purpose_car', 'Purpose_domestic appliances', 'Purpose_education', 'Purpose_furniture/equipment', 'Purpose_radio/TV', 'Purpose_repairs', 'Purpose_vacation/others', 'Sex']
+2026-07-13 00:35:03 | INFO     | main | 
+[STEP 6/10] Training models ...
+2026-07-13 00:35:03 | INFO     | training.trainer | Applying SMOTE to training data ...
+2026-07-13 00:35:05 | INFO     | training.trainer | SMOTE complete — resampled class distribution: {0: 560, 1: 560}  (total: 1120)
+2026-07-13 00:35:05 | INFO     | training.trainer | ============================================================
+2026-07-13 00:35:05 | INFO     | training.trainer | Training 3 candidate models ...
+2026-07-13 00:35:05 | INFO     | training.trainer | Training: Logistic Regression
+2026-07-13 00:35:08 | INFO     | training.trainer |   Logistic Regression    | Test AUC: 0.7260 | CV AUC: 0.7724 ± 0.0294
+2026-07-13 00:35:08 | INFO     | training.trainer | Training: Random Forest
+2026-07-13 00:35:11 | INFO     | training.trainer |   Random Forest          | Test AUC: 0.7406 | CV AUC: 0.8861 ± 0.0101
+2026-07-13 00:35:11 | INFO     | training.trainer | Training: XGBoost
+2026-07-13 00:35:13 | INFO     | training.trainer |   XGBoost                | Test AUC: 0.7294 | CV AUC: 0.8857 ± 0.0067
+2026-07-13 00:35:13 | INFO     | training.trainer | ============================================================
+2026-07-13 00:35:13 | INFO     | training.trainer | Best model selected: 'Random Forest' with Test AUC = 0.7406
+2026-07-13 00:35:13 | INFO     | training.trainer | Starting XGBoost hyperparameter tuning (RandomizedSearchCV) ...
+2026-07-13 00:35:13 | INFO     | training.trainer | Search space: 50 iterations, 5-fold CV
+2026-07-13 00:35:18 | INFO     | training.trainer | Tuning complete — best CV AUC: 0.8922
+2026-07-13 00:35:18 | INFO     | training.trainer | Best parameters: {'subsample': 0.8, 'scale_pos_weight': 2, 'reg_lambda': 1.0, 'reg_alpha': 1.0, 'n_estimators': 400, 'min_child_weight': 1, 'max_depth': 6, 'learning_rate': 0.2, 'gamma': 0.2, 'colsample_bytree': 0.8}
+2026-07-13 00:35:18 | INFO     | training.trainer | Tuned XGBoost Test AUC: 0.7256
+2026-07-13 00:35:18 | INFO     | training.trainer | Final model: Random Forest [AUC: 0.7406 retained over tuned XGBoost AUC: 0.7256]
+2026-07-13 00:35:18 | INFO     | main | 
+Model comparison summary:
+2026-07-13 00:35:18 | INFO     | main |   Logistic Regression    | Test AUC: 0.7260 | CV AUC: 0.7724 ± 0.0294
+2026-07-13 00:35:18 | INFO     | main |   Random Forest          | Test AUC: 0.7406 | CV AUC: 0.8861 ± 0.0101
+2026-07-13 00:35:18 | INFO     | main |   XGBoost                | Test AUC: 0.7294 | CV AUC: 0.8857 ± 0.0067
+2026-07-13 00:35:18 | INFO     | main | 
+Tuned XGBoost -> CV AUC: 0.8922 | Test AUC: 0.7256
+2026-07-13 00:35:18 | INFO     | main | Final model selected: Random Forest
+2026-07-13 00:35:18 | INFO     | main | 
+[STEP 7/10] Evaluating final model ...
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Running evaluation for: Random Forest
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Evaluation Results — Random Forest
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator |   ACCURACY        : 0.735
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator |   PRECISION       : 0.7198
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator |   RECALL          : 0.735
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator |   F1_SCORE        : 0.7228
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator |   ROC_AUC         : 0.7406
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | =======================================================
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Classification report saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\classification_report.txt
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | 
+Classification Report — Random Forest
+=======================================================
+               precision    recall  f1-score   support
+
+ Low Risk (0)       0.78      0.86      0.82       140
+High Risk (1)       0.58      0.43      0.50        60
+
+     accuracy                           0.73       200
+    macro avg       0.68      0.65      0.66       200
+ weighted avg       0.72      0.73      0.72       200
+
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Metrics JSON saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\metrics.json
+2026-07-13 00:35:18 | INFO     | evaluation.evaluator | Evaluation complete — all artefacts saved to outputs/
+2026-07-13 00:35:18 | INFO     | main | 
+[STEP 8/10] Running SHAP explainability analysis ...
+2026-07-13 00:35:18 | INFO     | main | Final model is not XGBoost — using tuned XGBoost for SHAP analysis.
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | Starting SHAP analysis ...
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | Building SHAP TreeExplainer ...
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | SHAP explainer built successfully.
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | Computing SHAP values for 200 test samples ...
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | SHAP values computed — shape: (200, 21)
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer | Top 15 features by mean |SHAP|:
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   savings_checking_score              : 1.19242
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Duration                            : 0.73340
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   loan_duration_ratio                 : 0.59511
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Credit amount                       : 0.58277
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Checking account                    : 0.53663
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Saving accounts                     : 0.50789
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Age                                 : 0.41108
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Purpose_radio/TV                    : 0.21038
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Sex                                 : 0.20865
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Purpose_car                         : 0.19700
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   housing_risk_score                  : 0.14951
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Job                                 : 0.14901
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   age_group                           : 0.12922
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Purpose_education                   : 0.10830
+2026-07-13 00:35:19 | INFO     | explainability.shap_explainer |   Purpose_furniture/equipment         : 0.10662
+2026-07-13 00:35:20 | INFO     | explainability.shap_explainer | SHAP summary plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 00:35:20 | INFO     | explainability.shap_explainer | SHAP bar plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 00:35:22 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 00:35:22 | INFO     | explainability.shap_explainer | SHAP analysis complete — all plots saved.
+2026-07-13 00:35:22 | INFO     | main | 
+[STEP 9/10] Saving all artifacts ...
+2026-07-13 00:35:22 | INFO     | main | Saving artifacts to saved_models/ ...
+2026-07-13 00:35:22 | INFO     | main |   [OK] best_model.joblib
+2026-07-13 00:35:22 | INFO     | main |   [OK] preprocessor_pipeline.joblib
+2026-07-13 00:35:22 | INFO     | main |   [OK] encoder.joblib
+2026-07-13 00:35:22 | INFO     | main |   [OK] scaler.joblib
+2026-07-13 00:35:22 | INFO     | main |   [OK] feature_names.joblib
+2026-07-13 00:35:22 | INFO     | main |   [OK] shap_explainer.joblib
+2026-07-13 00:35:22 | INFO     | main | All 6 artifacts saved successfully.
+2026-07-13 00:35:22 | INFO     | main | 
+[STEP 10/10] Pipeline complete.
+2026-07-13 00:35:22 | INFO     | main | ============================================================
+2026-07-13 00:35:22 | INFO     | main |   Final Model         : Random Forest
+2026-07-13 00:35:22 | INFO     | main |   Accuracy            : 0.7350
+2026-07-13 00:35:22 | INFO     | main |   Precision           : 0.7198
+2026-07-13 00:35:22 | INFO     | main |   Recall              : 0.7350
+2026-07-13 00:35:22 | INFO     | main |   F1 Score            : 0.7228
+2026-07-13 00:35:22 | INFO     | main |   ROC-AUC             : 0.7406
+2026-07-13 00:35:22 | INFO     | main |   Elapsed Time        : 18.8 seconds
+2026-07-13 00:35:22 | INFO     | main | ============================================================
+2026-07-13 00:35:22 | INFO     | main | 
+Outputs written to:
+2026-07-13 00:35:22 | INFO     | main |   outputs/confusion_matrix.png
+2026-07-13 00:35:22 | INFO     | main |   outputs/roc_curve.png
+2026-07-13 00:35:22 | INFO     | main |   outputs/classification_report.txt
+2026-07-13 00:35:22 | INFO     | main |   outputs/metrics.json
+2026-07-13 00:35:22 | INFO     | main |   outputs/shap_summary.png
+2026-07-13 00:35:22 | INFO     | main |   outputs/shap_bar.png
+2026-07-13 00:35:22 | INFO     | main |   outputs/shap_waterfall.png
+2026-07-13 00:35:22 | INFO     | main |   outputs/pipeline.log
+2026-07-13 00:35:22 | INFO     | main | 
+2026-07-13 00:35:22 | INFO     | main | Saved models written to:
+2026-07-13 00:35:22 | INFO     | main |   saved_models/best_model.joblib
+2026-07-13 00:35:22 | INFO     | main |   saved_models/preprocessor_pipeline.joblib
+2026-07-13 00:35:22 | INFO     | main |   saved_models/encoder.joblib
+2026-07-13 00:35:22 | INFO     | main |   saved_models/scaler.joblib
+2026-07-13 00:35:22 | INFO     | main |   saved_models/feature_names.joblib
+2026-07-13 00:35:22 | INFO     | main |   saved_models/shap_explainer.joblib
+2026-07-13 00:38:03 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:03 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:03 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:38:03 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:03 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:03 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:38:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:38:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:38:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:38:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:38:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:38:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:43:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:43:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:43:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 00:56:39 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 00:56:39 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 00:56:39 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 00:56:39 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 00:56:39 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 00:56:39 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 00:56:39 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 00:56:39 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 01:23:53 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 01:23:53 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 01:23:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 01:23:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 01:23:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 01:23:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 01:23:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 01:23:53 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 01:33:33 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 01:33:33 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 01:33:33 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 01:33:33 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 01:33:33 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 01:33:33 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 01:33:33 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 01:33:33 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 01:33:46 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 01:33:46 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 01:33:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 01:33:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 01:33:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 01:33:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 01:33:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 01:33:46 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 01:40:25 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 01:40:25 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 01:40:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 01:40:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 01:40:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 01:40:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 01:40:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 01:40:25 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 14:26:02 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 14:26:02 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 14:26:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 14:26:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 14:26:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 14:26:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 14:26:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 14:26:02 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 14:29:22 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 14:29:22 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 14:29:22 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 14:29:22 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 14:29:22 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 14:29:22 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 14:29:22 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 14:29:22 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 15:59:04 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 15:59:04 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 15:59:04 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 15:59:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 15:59:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 15:59:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 15:59:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 15:59:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 15:59:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 15:59:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 15:59:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 15:59:04 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 15:59:05 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 15:59:06 | INFO     | explainability.shap_explainer | SHAP summary plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 15:59:06 | INFO     | explainability.shap_explainer | SHAP bar plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 15:59:08 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 16:00:54 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:00:54 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:00:54 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:00:54 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:00:54 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:00:54 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:00:54 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:00:54 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:00:54 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:00:54 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:00:54 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:00:55 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 16:00:56 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 16:01:51 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:01:51 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:01:51 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:01:51 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:01:51 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:01:51 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:01:51 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:01:51 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:01:51 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:01:51 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:01:51 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:01:51 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 16:01:52 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 16:01:53 | INFO     | explainability.shap_explainer | SHAP summary plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 16:01:54 | INFO     | explainability.shap_explainer | SHAP bar plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 16:01:55 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 16:03:46 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:03:46 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:03:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:03:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:03:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:03:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:03:46 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:03:46 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:09:32 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:09:32 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:09:32 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:09:32 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:09:32 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:09:32 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:09:32 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:09:32 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:09:47 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:09:47 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:09:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:09:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:09:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:09:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:09:47 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:09:47 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:09:55 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:09:55 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:09:55 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:09:55 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:09:55 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:09:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:09:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:09:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:09:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:09:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:09:55 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:11:41 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:11:41 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:11:41 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:11:41 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:11:41 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:11:41 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:11:41 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:11:41 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:23:34 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:23:34 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:23:34 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:23:34 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:23:34 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:23:34 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:23:34 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:23:34 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:23:34 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:23:34 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:23:34 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:23:35 | INFO     | evaluation.evaluator | Confusion matrix saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\confusion_matrix.png
+2026-07-13 16:23:35 | INFO     | evaluation.evaluator | ROC curve saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\roc_curve.png
+2026-07-13 16:23:37 | INFO     | explainability.shap_explainer | SHAP summary plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_summary.png
+2026-07-13 16:23:37 | INFO     | explainability.shap_explainer | SHAP bar plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_bar.png
+2026-07-13 16:23:39 | INFO     | explainability.shap_explainer | SHAP waterfall plot saved -> D:\College\Semesters\6th Sem\Industrial Project\backend\outputs\shap_waterfall.png
+2026-07-13 16:24:56 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:24:56 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:24:56 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:24:56 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:24:56 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:24:56 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:24:56 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:24:56 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:25:03 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:25:03 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:25:03 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:25:03 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:25:03 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:25:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:25:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:25:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:25:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:25:03 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:25:03 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:37:59 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:37:59 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:37:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:37:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:37:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:37:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:37:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:37:59 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:49:43 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 16:49:43 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 16:49:43 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 16:49:43 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:49:43 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:49:43 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:49:43 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:49:43 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:49:43 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:49:43 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:49:43 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:52:06 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:52:06 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:52:06 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:52:06 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:52:06 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:52:06 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:52:06 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:52:06 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 16:56:35 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 16:56:35 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 16:56:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 16:56:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 16:56:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 16:56:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 16:56:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 16:56:35 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 17:03:01 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 17:03:01 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 17:03:01 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 17:03:01 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 17:03:01 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 17:03:01 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 17:03:01 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 17:03:01 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 17:17:02 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 17:17:02 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 17:17:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 17:17:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 17:17:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 17:17:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 17:17:02 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 17:17:02 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:12:04 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:12:04 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:12:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:12:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:12:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:12:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:12:04 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:12:04 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:12:53 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 18:12:53 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 18:12:53 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 18:12:53 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:12:53 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:12:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:12:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:12:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:12:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:12:53 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:12:53 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:17:52 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:17:52 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:17:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:17:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:17:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:17:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:17:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:17:52 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:18:05 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 18:18:05 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 18:18:05 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 18:18:05 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:18:05 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:18:05 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:18:05 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:18:05 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:18:05 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:18:05 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:18:05 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:21:08 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 18:21:08 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 18:21:08 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 18:21:08 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:21:08 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:21:08 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:21:08 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:21:08 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:21:08 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:21:08 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:21:08 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 18:22:57 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 18:22:57 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 18:22:57 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 18:22:57 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 18:22:57 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 18:22:57 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 18:22:57 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 18:22:57 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 21:28:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 21:28:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 21:28:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 21:28:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 21:28:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 21:28:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 21:28:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 21:28:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 21:28:26 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 21:28:26 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 21:28:26 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 21:28:26 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 21:28:26 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 21:28:26 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 21:28:26 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 21:28:26 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 21:28:26 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 21:28:26 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 21:28:26 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:09:52 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:09:52 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:09:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:09:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:09:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:09:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:09:52 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:09:52 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:10:24 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 22:10:24 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 22:10:24 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 22:10:24 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:10:24 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:10:24 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:10:24 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:10:24 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:10:24 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:10:24 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:10:24 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:10:48 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:10:48 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:10:48 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:10:48 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:10:48 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:10:48 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:10:48 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:10:48 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:17:49 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:17:49 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:17:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:17:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:17:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:17:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:17:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:17:49 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:36:29 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:36:29 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:36:29 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:36:29 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:36:29 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:36:29 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:36:29 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:36:29 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:37:25 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:37:25 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:37:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:37:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:37:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:37:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:37:25 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:37:25 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:43:49 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:43:49 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:43:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:43:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:43:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:43:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:43:49 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:43:49 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-13 22:44:58 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-13 22:44:58 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-13 22:44:58 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-13 22:44:58 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-13 22:44:58 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-13 22:44:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-13 22:44:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-13 22:44:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-13 22:44:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-13 22:44:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-13 22:44:58 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:01:55 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:01:55 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:01:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:01:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:01:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:01:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:01:55 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:01:55 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:02:07 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-14 13:02:07 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-14 13:02:07 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-14 13:02:07 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:02:07 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:02:07 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:02:07 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:02:07 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:02:07 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:02:07 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:02:07 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:03:59 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:03:59 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:03:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:03:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:03:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:03:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:03:59 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:03:59 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:05:12 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:05:12 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:05:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:05:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:05:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:05:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:05:12 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:05:12 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:09:58 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:09:58 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:09:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:09:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:09:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:09:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:09:58 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:09:58 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-14 13:14:44 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-14 13:14:44 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-14 13:14:44 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-14 13:14:44 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-14 13:14:44 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-14 13:14:44 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-14 13:14:44 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-14 13:14:44 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-20 14:30:34 | INFO     | preprocessing.preprocessor | Loading dataset from: D:\College\Semesters\6th Sem\Industrial Project\backend\data\german_credit_data.csv
+2026-07-20 14:30:35 | DEBUG    | preprocessing.preprocessor | Dropped unnamed index columns: ['Unnamed: 0']
+2026-07-20 14:30:35 | INFO     | preprocessing.preprocessor | Dataset loaded — shape: (1000, 10)
+2026-07-20 14:30:35 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-20 14:30:35 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-20 14:30:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-20 14:30:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-20 14:30:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-20 14:30:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-20 14:30:35 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-20 14:30:35 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
+2026-07-20 14:33:50 | DEBUG    | preprocessing.preprocessor | Binary-encoded column: Sex
+2026-07-20 14:33:50 | INFO     | feature_engineering.feature_engineer | Applying feature engineering transformations ...
+2026-07-20 14:33:50 | DEBUG    | feature_engineering.feature_engineer | Feature added: loan_duration_ratio
+2026-07-20 14:33:50 | DEBUG    | feature_engineering.feature_engineer | Feature added: age_group
+2026-07-20 14:33:50 | DEBUG    | feature_engineering.feature_engineer | Feature added: employment_stability
+2026-07-20 14:33:50 | DEBUG    | feature_engineering.feature_engineer | Feature added: savings_checking_score
+2026-07-20 14:33:50 | DEBUG    | feature_engineering.feature_engineer | Feature added: housing_risk_score
+2026-07-20 14:33:50 | INFO     | feature_engineering.feature_engineer | Feature engineering complete. New columns added: ['loan_duration_ratio', 'age_group', 'employment_stability', 'savings_checking_score', 'housing_risk_score']
